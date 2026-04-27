@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>សុខភាព — Sreymom</title>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:    #0033a0;
+    --blue-lt: #1a4bbf;
+    --gold:    #b8943f;
+    --gold-lt: #d4aa5a;
+    --bg:      #eef1f7;
+    --card:    #ffffff;
+    --text:    #0d1b3e;
+    --muted:   #6b7a99;
+    --danger:  #d93025;
+    --radius:  22px;
+    --shadow:  0 8px 32px rgba(0,51,160,0.10);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body, html {
+    margin: 0; padding: 0;
+    font-family: 'Kantumruy Pro', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* ── SPLASH ── */
+  #splash {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(155deg, #001a5e 0%, #0033a0 55%, #0a1f6e 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0;
+    animation: splashOut 0.6s 2.6s ease-in forwards;
+  }
+  @keyframes splashOut { to { opacity: 0; pointer-events: none; } }
+
+  .splash-ring {
+    width: 120px; height: 120px;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px;
+    animation: ringPulse 2s ease-in-out infinite;
+    box-shadow: 0 0 40px rgba(184,148,63,0.35);
+  }
+  @keyframes ringPulse {
+    0%,100% { box-shadow: 0 0 30px rgba(184,148,63,0.3); }
+    50%      { box-shadow: 0 0 60px rgba(184,148,63,0.6); }
+  }
+
+  .splash-title {
+    color: white;
+    font-size: 42px; font-weight: 700;
+    letter-spacing: 4px;
+    margin: 22px 0 4px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s ease forwards;
+  }
+  .splash-sub {
+    color: var(--gold-lt);
+    font-size: 12px; letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.7s ease forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── WELCOME ── */
+  #welcome {
+    position: fixed; inset: 0; z-index: 9000;
+    background: var(--card);
+    display: none; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 36px 28px;
+    text-align: center;
+  }
+
+  .welcome-avatar {
+    width: 100px; height: 100px;
+    background: linear-gradient(135deg, #0033a0, #1a4bbf);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px;
+    box-shadow: 0 8px 28px rgba(0,51,160,0.25);
+    margin-bottom: 24px;
+  }
+
+  .welcome-name {
+    font-size: 14px; color: var(--gold);
+    letter-spacing: 2px; font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .welcome-title {
+    font-size: 36px; font-weight: 700;
+    color: var(--blue);
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+
+  .welcome-desc {
+    font-size: 16px; color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 36px;
+    max-width: 320px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    border: none; cursor: pointer;
+    font-family: 'Kantumruy Pro', sans-serif;
+    font-weight: 700;
+    border-radius: var(--radius);
+    width: 100%;
+    padding: 18px 20px;
+    font-size: 17px;
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), var(--blue-lt));
+    color: white;
+    box-shadow: 0 6px 22px rgba(0,51,160,0.30);
+  }
+  .btn-primary:active { box-shadow: 0 2px 10px rgba(0,51,160,0.20); }
+
+  .btn-secondary {
+    background: #e8ecf5;
+    color: var(--blue);
+    margin-top: 12px;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+    color: white;
+    box-shadow: 0 6px 22px rgba(184,148,63,0.30);
+    margin-top: 14px;
+    font-size: 16px;
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: white;
+    margin-top: 10px;
+    font-size: 15px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(217,48,37,0.25);
+  }
+
+  /* ── APP SHELL ── */
+  #shell {
+    height: 100%; display: none;
+    flex-direction: column;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-lt) 100%);
+    padding: env(safe-area-inset-top, 44px) 20px 20px;
+    display: flex; align-items: center; gap: 14px;
+    border-radius: 0 0 28px 28px;
+    box-shadow: 0 4px 20px rgba(0,51,160,0.20);
+    flex-shrink: 0;
+  }
+
+  .header-avatar {
+    width: 50px; height: 50px; flex-shrink: 0;
+    background: rgba(255,255,255,0.18);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  .header-info { flex: 1; }
+  .header-name { color: white; font-weight: 700; font-size: 15px; }
+  .header-role { color: rgba(255,255,255,0.72); font-size: 12px; margin-top: 1px; }
+
+  .header-status {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 6px 12px;
+  }
+  .status-dot {
+    width: 7px; height: 7px;
+    background: #4cef7e; border-radius: 50%;
+    animation: blink 2s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .status-text { color: white; font-size: 11px; font-weight: 600; }
+
+  /* ── MAIN ── */
+  .main { flex: 1; overflow-y: auto; padding: 20px 16px 120px; }
+
+  /* ── UPLOAD CARD ── */
+  .upload-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .upload-label {
+    font-size: 14px; color: var(--muted);
+    text-align: center; margin-bottom: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── LOADER ── */
+  #loader {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    gap: 14px;
+  }
+
+  .loader-wave {
+    display: flex; gap: 5px; align-items: flex-end; height: 36px;
+  }
+  .loader-wave span {
+    display: block;
+    width: 5px; border-radius: 3px;
+    background: var(--blue);
+    animation: wave 1.1s ease-in-out infinite;
+  }
+  .loader-wave span:nth-child(1){ height:14px; animation-delay:0s; }
+  .loader-wave span:nth-child(2){ height:26px; animation-delay:0.15s; }
+  .loader-wave span:nth-child(3){ height:36px; animation-delay:0.3s; }
+  .loader-wave span:nth-child(4){ height:22px; animation-delay:0.45s; }
+  .loader-wave span:nth-child(5){ height:14px; animation-delay:0.6s; }
+  @keyframes wave {
+    0%,100% { transform: scaleY(0.5); opacity:0.5; }
+    50%      { transform: scaleY(1);   opacity:1; }
+  }
+
+  .loader-text {
+    color: var(--blue); font-size: 15px; font-weight: 600;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.6} 50%{opacity:1} }
+
+  /* ── RESULT CARD ── */
+  #result-box { display: none; }
+
+  .result-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .result-avatar {
+    width: 38px; height: 38px; flex-shrink: 0;
+    background: linear-gradient(135deg,var(--blue),var(--blue-lt));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .result-name-block .name { font-weight: 700; font-size: 14px; color: var(--blue); }
+  .result-name-block .label { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .result-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--gold);
+    font-size: 16px;
+    line-height: 2;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* typing cursor */
+  .cursor {
+    display: inline-block;
+    width: 2px; height: 18px;
+    background: var(--blue);
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 0.7s step-end infinite;
+  }
+
+  /* ── VOICE BUTTON ── */
+  #speak-btn {
+    display: none;
+    align-items: center; justify-content: center; gap: 10px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+    color: white;
+    border: none; cursor: pointer;
+    border-radius: var(--radius);
+    width: 100%;
+    padding: 18px;
+    font-size: 17px; font-weight: 700;
+    font-family: 'Kantumruy Pro', sans-serif;
+    box-shadow: 0 6px 22px rgba(184,148,63,0.30);
+    margin-top: 14px;
+    transition: transform 0.15s, filter 0.15s;
+  }
+  #speak-btn:active { transform: scale(0.97); }
+  #speak-btn.speaking {
+    background: linear-gradient(135deg, #4caf50, #66bb6a);
+    box-shadow: 0 6px 22px rgba(76,175,80,0.35);
+  }
+
+  /* soundbar animation inside button */
+  .soundbar {
+    display: none; gap: 3px; align-items: flex-end; height: 20px;
+  }
+  .soundbar.active { display: flex; }
+  .soundbar span {
+    display:block; width:3px; border-radius:2px; background:white;
+    animation: wave 0.8s ease-in-out infinite;
+  }
+  .soundbar span:nth-child(1){ height:6px;  animation-delay:0s; }
+  .soundbar span:nth-child(2){ height:14px; animation-delay:0.1s; }
+  .soundbar span:nth-child(3){ height:20px; animation-delay:0.2s; }
+  .soundbar span:nth-child(4){ height:12px; animation-delay:0.3s; }
+
+  /* ── DISCLAIMER ── */
+  .disclaimer {
+    background: #fff8e6;
+    border: 1px solid #f0c060;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 12px;
+    color: #7a5c00;
+    line-height: 1.8;
+    margin-top: 14px;
+    text-align: center;
+  }
+
+  /* ── NEW SCAN ── */
+  #new-btn {
+    display: none;
+    background: #e8ecf5;
+    color: var(--blue);
+    border: none; cursor: pointer;
+    border-radius: var(--radius);
+    width: 100%; padding: 16px;
+    font-size: 16px; font-weight: 700;
+    font-family: 'Kantumruy Pro', sans-serif;
+    margin-top: 12px;
+    transition: transform 0.15s;
+  }
+  #new-btn:active { transform: scale(0.97); }
+
+  /* ── 911 ── */
+  .btn-911 {
+    margin-top: 16px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    font-size: 10px; color: var(--muted);
+    text-align: center; margin-top: 28px;
+    line-height: 1.8; padding-bottom: 10px;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--card);
+    display: flex; justify-content: space-around;
+    padding: 14px 0 env(safe-area-inset-bottom, 24px);
+    border-top: 1px solid rgba(0,51,160,0.08);
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+    z-index: 100;
+  }
+  .nav-tab {
+    flex: 1; text-align: center;
+    font-size: 11px; color: var(--muted);
+    cursor: pointer; transition: color 0.2s;
+    font-weight: 600;
+  }
+  .nav-tab .nav-icon { font-size: 22px; display: block; margin-bottom: 3px; }
+  .nav-tab.active { color: var(--blue); }
+
+  /* ── ABOUT SCREEN ── */
+  #about { display: none; }
+  .about-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    font-size: 15px; line-height: 1.9;
+  }
+  .about-title {
+    font-size: 22px; font-weight: 700;
+    color: var(--blue); margin-bottom: 16px;
+  }
+  .about-badge {
+    display: inline-block;
+    background: #e8ecf5; color: var(--blue);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 12px; font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  /* ── SCREEN TRANSITIONS ── */
+  .screen { animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+  /* hidden file inputs */
+  input[type=file] { display: none; }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-ring">💙</div>
+  <div class="splash-title">សុខភាព</div>
+  <div class="splash-sub">SOKHAPHEAP · v2.0</div>
+</div>
+
+<!-- WELCOME -->
+<div id="welcome">
+  <div class="welcome-avatar">🤝</div>
+  <div class="welcome-name">SREYMOM · AI HEALTH ASSISTANT</div>
+  <div class="welcome-title">សូមស្វាគមន៍មកកាន់<br>សុខភាព</div>
+  <div class="welcome-desc">
+    ខ្ញុំឈ្មោះស្រីមុំ។ ខ្ញុំជួយពន្យល់ឯកសារពេទ្យ<br>
+    ជាភាសាខ្មែរ ដូចចៅប្រាប់ជីដូនជីតា។
+  </div>
+  <button class="btn btn-primary" onclick="startApp()">
+    ចាប់ផ្តើម &nbsp;(BEGIN)
+  </button>
+</div>
+
+<!-- APP SHELL -->
+<div class="app-shell" id="shell">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-avatar">👩‍⚕️</div>
+    <div class="header-info">
+      <div class="header-name">ស្រីមុំ (Sreymom)</div>
+      <div class="header-role">ជំនួយការសុខភាព AI</div>
+    </div>
+    <div class="header-status">
+      <div class="status-dot"></div>
+      <div class="status-text">ត្រៀមរួចរាល់</div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- HOME SCREEN -->
+    <div id="home" class="screen">
+
+      <!-- Upload Card -->
+      <div class="upload-card">
+        <div class="upload-label">
+          ថតឬបញ្ចូលរូបភាពឯកសារពេទ្យ<br>
+          <span style="font-size:12px; opacity:0.7;">(វេជ្ជបញ្ជា · លទ្ធផលឈាម · លិខិតពីគ្លីនិក)</span>
+        </div>
+
+        <button class="btn btn-primary" onclick="document.getElementById('cam').click()">
+          📸 &nbsp;ថតរូបឯកសារ
+        </button>
+        <button class="btn btn-secondary" onclick="document.getElementById('file').click()">
+          📁 &nbsp;បញ្ចូលរូបភាព (Upload)
+        </button>
+
+        <input type="file" id="cam" capture="environment" accept="image/*" onchange="handleFile(this)">
+        <input type="file" id="file" accept="image/*" onchange="handleFile(this)">
+      </div>
+
+      <!-- Loader -->
+      <div id="loader">
+        <div class="loader-wave">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="loader-text">ស្រីមុំកំពុងពិនិត្យ…</div>
+      </div>
+
+      <!-- Result -->
+      <div id="result-box">
+        <div class="result-header">
+          <div class="result-avatar">👩‍⚕️</div>
+          <div class="result-name-block">
+            <div class="name">ស្រីមុំ និយាយថា…</div>
+            <div class="label">Sreymom's explanation</div>
+          </div>
+        </div>
+
+        <div class="result-card" id="txt"></div>
+
+        <!-- Speak Button -->
+        <button id="speak-btn" onclick="toggleSpeak()">
+          <span id="speak-icon">🔊</span>
+          <div class="soundbar" id="soundbar">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span id="speak-label">ស្ដាប់ស្រីមុំអាន</span>
+        </button>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+          ⚠️ ការពន្យល់នេះគ្រាន់តែជួយឱ្យយល់ប្រហែលប៉ុណ្ណោះ។<br>
+          សូមពិគ្រោះជាមួយវេជ្ជបណ្ឌិតរបស់អ្នក។<br>
+          <span style="font-size:10px; opacity:0.7;">This is for understanding only, not medical advice.</span>
+        </div>
+
+        <!-- New Scan -->
+        <button id="new-btn" onclick="resetApp()">
+          🔄 &nbsp;ស្កែនឯកសារថ្មី
+        </button>
+
+        <!-- 911 -->
+        <a href="tel:911" style="text-decoration:none; display:block;">
+          <button class="btn btn-danger btn-911">
+            🚑 &nbsp;ហៅ 911 (ជំនួយបន្ទាន់)
+          </button>
+        </a>
+      </div>
+
+      <div class="footer">
+        © ២០២៦ Ryan Visith · Sokhapheap<br>
+        "Deliver Wellness, Deliver Dignity."
+      </div>
+    </div>
+
+    <!-- ABOUT SCREEN -->
+    <div id="about" class="screen">
+      <div class="about-card">
+        <div class="about-badge">អំពីកម្មវិធី</div>
+        <div class="about-title">សុខភាព</div>
+        <p>
+          ជំរាបសួរ! ខ្ញុំបាទ <strong>Ryan Visith</strong> គឺជា Professional Medical Interpreter
+          ដែលបានបង្កើតកម្មវិធីនេះ ដើម្បីជួយសហគមន៍ខ្មែររបស់យើង។
+        </p>
+        <p>
+          ម្ដាយខ្ញុំបានទទួលលិខិតពីពេទ្យ ហើយមិនអាចយល់ន័យ — នោះហើយជាមូលហេតុ
+          ដែលស្រីមុំកើតឡើង។
+        </p>
+      </div>
+      <div class="about-card">
+        <strong style="color:var(--blue);">ស្រីមុំធ្វើអ្វីបាន?</strong>
+        <ul style="margin-top:10px; padding-left:18px; line-height:2.2;">
+          <li>ពន្យល់វេជ្ជបញ្ជា (Prescription)</li>
+          <li>អានលទ្ធផលឈាម (Lab Results)</li>
+          <li>ពន្យល់លិខិតពីមន្ទីរពេទ្យ</li>
+          <li>ប្រើភាសាខ្មែរស្រស់ស្រាយ ដូចចៅប្រាប់ជីដូន</li>
+        </ul>
+      </div>
+      <div class="about-card" style="text-align:center; font-size:13px; color:var(--muted);">
+        Version 2.0 · Built with Claude AI<br>
+        Sokhapheap is a health literacy tool, not a medical service.
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav">
+    <div class="nav-tab active" id="tab-home" onclick="switchTab('home')">
+      <span class="nav-icon">🏠</span>ផ្ទះ
+    </div>
+    <div class="nav-tab" id="tab-about" onclick="switchTab('about')">
+      <span class="nav-icon">👤</span>អំពីយើង
+    </div>
+  </nav>
+
+</div><!-- /shell -->
+
+<script>
+/* ─── BOOT ─── */
+let fullText = "";
+let isSpeaking = false;
+let utterance = null;
+
+setTimeout(() => {
+  document.getElementById('splash').style.display = 'none';
+  document.getElementById('welcome').style.display = 'flex';
+}, 2700);
+
+function startApp() {
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('shell').style.display = 'flex';
+  document.getElementById('shell').style.flexDirection = 'column';
+}
+
+/* ─── TAB NAV ─── */
+function switchTab(id) {
+  document.getElementById('home').style.display  = (id === 'home')  ? 'block' : 'none';
+  document.getElementById('about').style.display = (id === 'about') ? 'block' : 'none';
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+}
+// init
+document.getElementById('home').style.display = 'block';
+document.getElementById('about').style.display = 'none';
+
+/* ─── FILE HANDLER ─── */
+function handleFile(input) {
+  if (!input.files[0]) return;
+  resetOutput();
+  document.getElementById('loader').style.display = 'flex';
+
+  const reader = new FileReader();
+  reader.onload = e => sendToAPI(e.target.result.split(',')[1]);
+  reader.readAsDataURL(input.files[0]);
+  input.value = '';
+}
+
+/* ─── API CALL (streaming) ─── */
+async function sendToAPI(base64) {
+  try {
+    const resp = await fetch('/api/sreymom', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image: base64 })
+    });
+
+    if (!resp.ok) throw new Error('API error ' + resp.status);
+
+    document.getElementById('loader').style.display = 'none';
+    document.getElementById('result-box').style.display = 'block';
+
+    const txtEl = document.getElementById('txt');
+    txtEl.innerHTML = '<span class="cursor"></span>';
+    fullText = '';
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      const chunk = decoder.decode(value, { stream: true });
+      const lines = chunk.split('\n');
+
+      for (const line of lines) {
+        if (line.startsWith('data: ')) {
+          const data = line.slice(6).trim();
+          if (data === '[DONE]') continue;
+          try {
+            const parsed = JSON.parse(data);
+            const token = parsed.token || '';
+            fullText += token;
+            txtEl.innerHTML = fullText + '<span class="cursor"></span>';
+          } catch {}
+        }
+      }
+    }
+
+    // Final clean text, no cursor
+    txtEl.textContent = fullText;
+
+    // Show controls
+    document.getElementById('speak-btn').style.display = 'flex';
+    document.getElementById('new-btn').style.display   = 'block';
+
+  } catch (err) {
+    document.getElementById('loader').style.display = 'none';
+    document.getElementById('txt').textContent = 'មានបញ្ហា។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត។\n\nError: ' + err.message;
+    document.getElementById('result-box').style.display = 'block';
+    document.getElementById('new-btn').style.display   = 'block';
+  }
+}
+
+/* ─── VOICE (user-triggered = bypasses Chrome policy) ─── */
+function toggleSpeak() {
+  if (isSpeaking) {
+    stopSpeak();
+    return;
+  }
+
+  if (!fullText) return;
+  isSpeaking = true;
+
+  const btn       = document.getElementById('speak-btn');
+  const soundbar  = document.getElementById('soundbar');
+  const speakIcon = document.getElementById('speak-icon');
+  const speakLbl  = document.getElementById('speak-label');
+
+  btn.classList.add('speaking');
+  soundbar.classList.add('active');
+  speakIcon.textContent = '⏹';
+  speakLbl.textContent  = 'ឈប់';
+
+  utterance = new SpeechSynthesisUtterance(fullText);
+  utterance.lang = 'km-KH';
+  utterance.rate = 0.88;
+  utterance.pitch = 1.05;
+
+  // Try to find a Khmer voice; fall back gracefully
+  const voices = speechSynthesis.getVoices();
+  const kmVoice = voices.find(v => v.lang.startsWith('km') || v.name.toLowerCase().includes('khmer'));
+  if (kmVoice) utterance.voice = kmVoice;
+
+  utterance.onend = () => stopSpeak();
+  utterance.onerror = () => stopSpeak();
+
+  speechSynthesis.speak(utterance);
+}
+
+function stopSpeak() {
+  isSpeaking = false;
+  speechSynthesis.cancel();
+
+  const btn      = document.getElementById('speak-btn');
+  const soundbar = document.getElementById('soundbar');
+  const speakIcon= document.getElementById('speak-icon');
+  const speakLbl = document.getElementById('speak-label');
+
+  btn.classList.remove('speaking');
+  soundbar.classList.remove('active');
+  speakIcon.textContent = '🔊';
+  speakLbl.textContent  = 'ស្ដាប់ស្រីមុំអាន';
+}
+
+/* ─── RESET ─── */
+function resetOutput() {
+  fullText = '';
+  stopSpeak();
+  document.getElementById('result-box').style.display = 'none';
+  document.getElementById('speak-btn').style.display  = 'none';
+  document.getElementById('new-btn').style.display    = 'none';
+  document.getElementById('txt').textContent = '';
+}
+
+function resetApp() {
+  resetOutput();
+  window.scrollTo(0, 0);
+}
+
+// Pre-load voices on page load
+speechSynthesis.getVoices();
+window.speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+</script>
+</body>
+</html>
